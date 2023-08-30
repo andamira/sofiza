@@ -315,4 +315,5 @@ pub type UndefinedUnsignedInteger = u32;
 ///
 /// Opcodes using this type should be considered unimplemented, and its type
 /// should be changed to a more defined one, eventually.
-pub type UnknownType = never::Never;
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum UnknownType {}
