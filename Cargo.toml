@@ -17,6 +17,7 @@ categories = ["parser-implementations", "multimedia::audio"]
 keywords = ["parser", "audio", "virtual", "music", "instrument"]
 publish = true
 
+
 [dependencies]
 logos = "=0.12.1" # "0.13" changes too much
 regex = "1.9.4"
@@ -27,9 +28,7 @@ thiserror = "^1.0"
 log = "0.4.20"
 
 [dev-dependencies]
-anyhow = "^1.0"
+
 
 [badges]
-# actively-developed, passively-maintained, looking-for-maintainer, as-is,
-# experimental, deprecated, none
 maintenance = { status = "actively-developed" }

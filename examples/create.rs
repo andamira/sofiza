@@ -1,11 +1,10 @@
 //! Create an instrument from scratch
 
-use anyhow::Result;
-use std::path::PathBuf;
+use std::{error::Error, path::PathBuf};
 
 use sofiza::{fil_type, Instrument, Opcode};
 
-fn main() -> Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     let mut i = Instrument::new();
 
     // This opcode is added to the global header,
