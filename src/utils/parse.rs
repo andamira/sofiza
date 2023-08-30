@@ -1,3 +1,4 @@
+use core::convert::TryFrom;
 use regex::Regex;
 
 /// Receive a string, try to parse it as f32
