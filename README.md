@@ -4,8 +4,7 @@ An SFZ format parser
 
 [![Crate](https://img.shields.io/crates/v/sofiza.svg)](https://crates.io/crates/sofiza)
 [![API](https://docs.rs/sofiza/badge.svg)](https://docs.rs/sofiza/)
-[![MSRV: 1.43.0](https://flat.badgen.net/badge/MSRV/1.43.0/purple)](https://blog.rust-lang.org/2020/04/23/Rust-1.43.0.html)
-[![Lines Of Code](https://tokei.rs/b1/github/andamira/sofiza?category=code)](https://github.com/andamira/sofiza)
+[![MSRV: 1.60.0](https://flat.badgen.net/badge/MSRV/1.60.0/purple)](https://releases.rs/docs/1.60.0/)
 
 ## Implementation progress
 
@@ -20,3 +19,17 @@ sfz files present in the following free (as in freedom) musical libraries:
 - [Salamander Grand Piano v3](https://musical-artifacts.com/artifacts/3)
 - [SCC Taiko Drums](http://www.schristiancollins.com/vi-percussion.php)
 
+
+## License
+This project is dual licensed under either [MIT](LICENSE-MIT)
+or [Apache-2.0](LICENSE-APACHE) at your option.
+
+## Contributing
+
+Contributions are welcomed to help refine and improve this library over time.
+If you notice a bug, have an idea for a new feature, or simply want to suggest
+improvements to the existing codebase, please get in touch.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in the work by shall be dual licensed as above,
+without any additional terms or conditions.
