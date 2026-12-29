@@ -1,14 +1,17 @@
 name: Rust Checks
 
-on: [push]
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v1
-      - uses: icepuma/rust-action@master
+      - uses: actions/checkout@v6
         with:
-          args: cargo fmt -- --check
-          # args: cargo fmt -- --check && cargo clippy -- -Dwarnings && cargo test
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt
+      - run: cargo +stable fmt --all -- --check
+      - run: cargo +stable test

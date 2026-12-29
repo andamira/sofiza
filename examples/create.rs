@@ -2,7 +2,7 @@
 
 use std::{error::Error, path::PathBuf};
 
-use sofiza::{fil_type, Instrument, Opcode};
+use sofiza::{Instrument, Opcode, fil_type};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut i = Instrument::new();

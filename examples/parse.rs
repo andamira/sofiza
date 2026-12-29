@@ -6,10 +6,8 @@ use sofiza::Instrument;
 use std::{env, path::Path};
 
 fn main() {
-    let filepath = Path::new(concat![
-        env!("CARGO_MANIFEST_DIR"),
-        "/examples/instruments/Nylon Guitar.sfz"
-    ]);
+    let filepath =
+        Path::new(concat![env!("CARGO_MANIFEST_DIR"), "/examples/instruments/Nylon Guitar.sfz"]);
 
     let i = Instrument::from_file(filepath).expect("Couldn't parse the instrument.");
 

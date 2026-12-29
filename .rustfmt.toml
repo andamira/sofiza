@@ -3,6 +3,7 @@ array_width = 88
 attr_fn_like_width = 88
 chain_width = 88
 edition = "2024"
+style_edition = "2024"
 fn_call_width = 88
 newline_style = "Unix"
 reorder_modules = false
