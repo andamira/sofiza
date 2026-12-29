@@ -8,6 +8,8 @@ mod group;
 mod headers;
 mod instrument;
 mod opcodes;
+#[cfg(test)]
+mod parser_tests;
 mod region;
 
 pub mod types;
