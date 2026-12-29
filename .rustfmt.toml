@@ -1,0 +1,13 @@
+# The options that devela changes from their defaults.
+array_width = 88
+attr_fn_like_width = 88
+chain_width = 88
+edition = "2024"
+fn_call_width = 88
+newline_style = "Unix"
+reorder_modules = false
+single_line_if_else_max_width = 80
+single_line_let_else_max_width = 80
+struct_lit_width = 50
+struct_variant_width = 88
+use_field_init_shorthand = true
