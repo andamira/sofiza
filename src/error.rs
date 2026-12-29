@@ -1,3 +1,7 @@
+//
+//!
+//
+
 use thiserror::Error;
 
 /// All the possible errors returned by this library.

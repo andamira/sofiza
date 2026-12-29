@@ -1,3 +1,7 @@
+//
+//!
+//
+
 use std::collections::HashMap;
 use std::fmt::Debug;
 
@@ -6,10 +10,10 @@ use crate::sfz::{Opcode, OpcodeMap};
 /// A Region is the basic component of an instrument.
 /// An instrument is defined by one or more regions.
 ///
-/// A region starts with the <region> header, and finishes with
-/// the next <region> header, <group> header, or the end of the file.
+/// A region starts with the `<region>` header, and finishes with
+/// the next `<region>` header, `<group>` header, or the end of the file.
 ///
-/// Following the <region> header one or more opcodes can be defined.
+/// Following the `<region>` header one or more opcodes can be defined.
 /// The opcodes are special keywords which instruct the player on what,
 /// when and how to play a sample.
 ///

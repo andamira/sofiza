@@ -1,10 +1,14 @@
+//
+//!
+//
+
 use std::fmt::Debug;
 
 use crate::sfz::{Opcode, OpcodeMap};
 
 /// Groups allow entering common parameters for multiple regions.
 ///
-/// A group is defined with the <group> opcode, and the parameters enumerated
+/// A group is defined with the `<group>` opcode, and the parameters enumerated
 /// on it last till the next group opcode, or till the end of the file.
 ///
 #[derive(Clone, Debug, Default, PartialEq)]

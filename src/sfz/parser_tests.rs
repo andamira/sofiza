@@ -1,5 +1,7 @@
+//
 //! Exercise the public parser independently of the lexer implementation.
 //! Ignored cases assert the intended result. Remove each ignore when it passes.
+//
 
 use crate::{Instrument, Opcode, Region};
 use std::path::Path;

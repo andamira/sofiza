@@ -1,3 +1,4 @@
+//
 //! This module defines several types used by opcodes
 //!
 //! SFZ format types:
@@ -11,6 +12,7 @@
 //! - UndefinedInteger
 //! - UndefinedUnsignedInteger
 //! - UnknownType
+//
 
 use std::collections::HashMap;
 use std::path::PathBuf;
