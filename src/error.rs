@@ -1,5 +1,5 @@
 //
-//!
+//! Errors returned while reading and building instruments.
 //
 
 use thiserror::Error;

@@ -1,5 +1,5 @@
 //
-//!
+//! A playable region and its optional group membership.
 //
 
 use std::collections::HashMap;

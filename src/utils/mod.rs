@@ -1,4 +1,4 @@
-//! General utilites
+//! Path handling and opcode value validation.
 //!
 #![allow(dead_code, unused_imports)]
 

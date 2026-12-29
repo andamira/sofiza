@@ -4,7 +4,7 @@ An SFZ format parser
 
 [![Crate](https://img.shields.io/crates/v/sofiza.svg)](https://crates.io/crates/sofiza)
 [![API](https://docs.rs/sofiza/badge.svg)](https://docs.rs/sofiza/)
-[![MSRV: 1.60.0](https://flat.badgen.net/badge/MSRV/1.60.0/purple)](https://releases.rs/docs/1.60.0/)
+[![MSRV: 1.100.0](https://flat.badgen.net/badge/MSRV/1.100.0/purple)](https://releases.rs/docs/1.100.0/)
 
 ## Implementation progress
 

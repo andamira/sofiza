@@ -1,5 +1,5 @@
 //
-//!
+//! Default values indexed by canonical opcode name.
 //
 
 use phf::phf_map;

@@ -3,7 +3,7 @@ name = "sofiza"
 description = "SFZ format parser"
 version = "0.4.0-wip"
 edition = "2021"
-rust-version = "1.60.0"
+rust-version = "1.100.0"
 authors = ["José Luis Cruz <joseluis@andamira.net>"]
 repository = "https://github.com/andamira/sofiza"
 license = "MIT OR Apache-2.0"
@@ -21,11 +21,16 @@ publish = true
 [dependencies]
 logos = "=0.12.1" # "0.13" changes too much
 regex = "1.9.4"
-
 phf = { version = "0.11.1", features = ["macros"] }
-
 thiserror = "^1.0"
 log = "0.4.20"
+
+[dependencies.devela]
+git = "https://github.com/andamira/devela"
+rev = "105a1895bae5e19b06ab0afdfb35e68817340e1e"
+default-features = false
+features = ["parse"]
+
 
 [dev-dependencies]
 

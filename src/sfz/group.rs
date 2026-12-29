@@ -1,5 +1,5 @@
 //
-//!
+//! Opcodes shared by a group of regions.
 //
 
 use std::fmt::Debug;

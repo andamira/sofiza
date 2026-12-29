@@ -1,10 +1,6 @@
 //
-//!
+//! Section names recognized by the SFZ parser.
 //
-
-use logos::Lexer;
-
-use crate::sfz::SfzToken;
 
 /// SFZ files are subdivided into sections by headers.
 ///
@@ -85,12 +81,10 @@ pub enum Header {
 }
 
 impl Header {
-    /// Parses the opcode, making it lowercase and removing the brackets
+    /// Recognizes the name between angle brackets, ignoring ASCII case.
     ///
-    pub(crate) fn parse_header(lex: &mut Lexer<SfzToken>) -> Option<Header> {
-        let slice = lex.slice().to_ascii_lowercase();
-        let name = &slice[1..slice.len() - 1];
-        match name {
+    pub(crate) fn parse_header(name: &str) -> Option<Header> {
+        match name.to_ascii_lowercase().as_str() {
             "region" => Some(Header::Region),
             "group" => Some(Header::Group),
             "control" => Some(Header::Control),

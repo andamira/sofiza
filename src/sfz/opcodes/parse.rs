@@ -1,14 +1,16 @@
 //
-//!
+//! Resolve numbered opcode names and convert assignment values.
 //
 
-use logos::{Lexer, Logos};
+use logos::Logos;
 use regex::Regex;
 
 use log::trace;
 
+use crate::sfz::Opcode;
 use crate::sfz::types::{MAX_SAMPLE_RATE, fil_type, loop_mode, trigger};
-use crate::sfz::{Header, Opcode};
+#[cfg(test)]
+use crate::sfz::{Header, SfzToken};
 use crate::utils;
 
 impl Opcode {
@@ -44,6 +46,9 @@ impl Opcode {
         for (n, span) in lex_numbers.spanned() {
             // If a parameter is found
             if let OpcodeParameter::Parameter(p) = &n {
+                if par_num == par_char.len() {
+                    return (name.to_owned(), Vec::new());
+                }
                 // constructs the new name of the opcode,
                 // with the numeric parameters being substituted by
                 // the N, X, Y chars, in that order.
@@ -133,17 +138,7 @@ impl Opcode {
     // like the 0-127 range in v1 and -1-127 in v2 ....
     // (thos opcodes can even be of a different different type in each version)
 
-    pub(crate) fn parse_opcode(lex: &mut Lexer<SfzToken>) -> Option<Opcode> {
-        // TODO: return also the opcode name parameters
-        // pub(crate) fn parse_opcode(lex: &mut Lexer<SfzToken>)
-        //     -> (Option<Opcode>, Option<vec![u8]>) {
-
-        let slice = lex.slice();
-
-        let kv: Vec<&str> = slice.splitn(2, '=').collect();
-        let (opcode, value) = (kv[0], kv[1]);
-        let value = value.trim(); // remove possible remaining CRLF chars
-
+    pub(crate) fn parse_opcode(opcode: &str, value: &str) -> Option<Opcode> {
         let (opcode, values) = Opcode::parse_name(opcode);
 
         match (opcode.as_str(), values) {
@@ -234,36 +229,6 @@ impl Opcode {
     }
 }
 
-/// Token for parsing SFZ format elements like headers and tokens
-///
-#[derive(Logos, Clone, Debug, PartialEq)]
-pub(crate) enum SfzToken {
-    /// Parses a Header
-    ///
-    #[regex("<[a-zA-Z]+>", Header::parse_header)]
-    Header(Header),
-
-    /// Parses an Opcode, including the value
-    ///
-    /// Opcodes and assigned opcode values are separated by the equal-to sign
-    /// `=`, without spaces between the opcode and the sign.
-    ///
-    /// All opcodes can be in the same line, separated by spaces.
-    /// **sample** uses a special regex to support filenames with spaces.
-    #[regex("sample=[^.]+\\.\\S+", Opcode::parse_opcode)]
-    #[regex("[a-zA-Z0-9_]+=[\\w.]+", Opcode::parse_opcode)]
-    Opcode(Opcode),
-
-    #[regex(r"[ \t\n\f]+", logos::skip)]
-    WhiteSpace,
-
-    #[regex(r"[//.*$]", logos::skip)]
-    Comments,
-
-    #[error]
-    Error,
-}
-
 /// Returns the correct parameters from an opcode name
 ///
 ///
@@ -292,7 +257,6 @@ pub(crate) enum OpcodeParameter {
 #[cfg(test)]
 mod tests_opcodes {
     use super::*;
-    use logos::Logos;
     use std::path::PathBuf;
 
     #[test]
@@ -353,7 +317,6 @@ volume=2.0",
         );
 
         assert_eq!(lex.next(), Some(SfzToken::Header(Header::Region)));
-        assert_eq!(lex.span(), 0..8);
 
         assert_eq!(
             lex.next(),

@@ -1,5 +1,5 @@
 //
-//!
+//! Build instruments from SFZ sections or individual opcodes.
 //
 
 use std::{
@@ -10,7 +10,6 @@ use std::{
 };
 
 use log::debug;
-use logos::Logos;
 
 use crate::{
     error::{Error, Result},
@@ -166,9 +165,9 @@ impl Instrument {
                         // an opcode for the <region>
                         if status.are_regions_in_current_group() {
                             debug!(
-                                "  - new region opcode: {:?} (g{} r{})",
+                                "  - new region opcode: {:?} (g{:?} r{})",
                                 o,
-                                status.group_counter.unwrap(),
+                                status.group_counter,
                                 status.region_counter.unwrap()
                             );
 
@@ -184,7 +183,7 @@ impl Instrument {
 
                             instrument.add_opcode_to_group(o, status.group_counter.unwrap())?;
                         } else {
-                            unreachable!();
+                            debug!("Ignoring opcode outside a section: {:?}", o);
                         }
                     }
                 }
@@ -424,8 +423,8 @@ impl InstrumentParsingStatus {
             None => self.region_counter_in_group = Some(0),
         }
         debug!(
-            "  status.region_increment() g{}→rig{} (r{})",
-            self.group_counter.unwrap(),
+            "  status.region_increment() g{:?}→rig{} (r{})",
+            self.group_counter,
             self.region_counter_in_group.unwrap(),
             self.region_counter.unwrap()
         );

@@ -13,6 +13,7 @@ mod opcodes;
 #[cfg(test)]
 mod parser_tests;
 mod region;
+mod scanner;
 
 pub mod types;
 
@@ -21,6 +22,6 @@ pub use headers::Header;
 pub use instrument::Instrument;
 pub use opcodes::Opcode;
 pub use region::Region;
-pub use types::{OpcodeMap, OpcodeType};
+pub use types::OpcodeMap;
 
-pub(crate) use opcodes::SfzToken;
+pub(crate) use scanner::SfzToken;

@@ -1,5 +1,5 @@
 //
-//!
+//! Opcode variants and their canonical names.
 //
 
 use std::path::PathBuf;

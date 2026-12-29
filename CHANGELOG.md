@@ -2,10 +2,11 @@
 
 ## [0.4.0-wip] - Unreleased
 
-- Raise the minimum supported Rust version to 1.60.
+- Raise the minimum supported Rust version to 1.100 for the devela text scanner.
 - Update dependencies and remove `never` and the `anyhow` dev-dependency.
 - Refresh the example, README and license files.
 - update the CI and tests.
+- Scan signed decimals, sharp notes and paths with spaces, and skip line comments.
 
 ## [0.3.1] - 2022-09-30
 

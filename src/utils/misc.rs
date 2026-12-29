@@ -1,3 +1,5 @@
+//! Path separator conversion and type inspection.
+
 use std::path::PathBuf;
 
 /// println! the name of a type
