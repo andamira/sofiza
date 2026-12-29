@@ -1,6 +1,6 @@
 use phf::phf_map;
 
-use crate::sfz::types::{fil_type, trigger, OpcodeType};
+use crate::sfz::types::{OpcodeType, fil_type, trigger};
 
 /// This map returns the optional default value of an opcode type
 pub(crate) static OPCODE_DEFAULT: phf::Map<&'static str, OpcodeType> = phf_map! {

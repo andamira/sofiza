@@ -38,10 +38,7 @@ impl Region {
     /// New region with some group.
     // FIXME (add group at posteriori)
     pub fn with_group(group: usize) -> Self {
-        Self {
-            group: Some(group),
-            opcodes: HashMap::new(),
-        }
+        Self { group: Some(group), opcodes: HashMap::new() }
     }
 
     /// Add an opcode to this Region

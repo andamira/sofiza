@@ -37,11 +37,7 @@ pub(crate) fn check_u8(value: &str) -> u8 {
 ///
 pub(crate) fn check_u8_between(value: &str, min: u8, max: u8) -> Option<u8> {
     let num = check_u8(value);
-    if num >= min && num <= max {
-        Some(num)
-    } else {
-        None
-    }
+    if num >= min && num <= max { Some(num) } else { None }
 }
 
 /// Receive a string, try to parse it as i8
@@ -57,11 +53,7 @@ pub(crate) fn check_i8(value: &str) -> i8 {
 ///
 pub(crate) fn check_i8_between(value: &str, min: i8, max: i8) -> Option<i8> {
     let num = check_i8(value);
-    if num >= min && num <= max {
-        Some(num)
-    } else {
-        None
-    }
+    if num >= min && num <= max { Some(num) } else { None }
 }
 
 /// Receive a string, try to parse it as i16
@@ -77,11 +69,7 @@ pub(crate) fn check_i16(value: &str) -> i16 {
 ///
 pub(crate) fn check_i16_between(value: &str, min: i16, max: i16) -> Option<i16> {
     let num = check_i16(value);
-    if num >= min && num <= max {
-        Some(num)
-    } else {
-        None
-    }
+    if num >= min && num <= max { Some(num) } else { None }
 }
 
 /// Receive a string, try to parse it as u16
@@ -97,11 +85,7 @@ pub(crate) fn check_u16(value: &str) -> u16 {
 ///
 pub(crate) fn check_u16_between(value: &str, min: u16, max: u16) -> Option<u16> {
     let num = check_u16(value);
-    if num >= min && num <= max {
-        Some(num)
-    } else {
-        None
-    }
+    if num >= min && num <= max { Some(num) } else { None }
 }
 
 /// Receive a string, try to parse it as u32
@@ -117,11 +101,7 @@ pub(crate) fn check_u32(value: &str) -> u32 {
 ///
 pub(crate) fn check_u32_between(value: &str, min: u32, max: u32) -> Option<u32> {
     let num = check_u32(value);
-    if num >= min && num <= max {
-        Some(num)
-    } else {
-        None
-    }
+    if num >= min && num <= max { Some(num) } else { None }
 }
 
 /// Receive a string, try to parse it as MIDI note (see "key" opcodes)

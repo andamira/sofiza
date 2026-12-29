@@ -2,8 +2,8 @@ use std::path::PathBuf;
 
 use crate::sfz::opcodes::defaults::OPCODE_DEFAULT;
 use crate::sfz::types::{
-    fil_type, loop_mode, trigger, OpcodeType, UndefinedInteger, UndefinedUnsignedInteger,
-    UnknownType,
+    OpcodeType, UndefinedInteger, UndefinedUnsignedInteger, UnknownType, fil_type, loop_mode,
+    trigger,
 };
 
 /// Opcodes are special keywords which instruct the player

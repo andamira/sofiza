@@ -10,7 +10,7 @@ use logos::Logos;
 
 use crate::{
     error::{Error, Result},
-    sfz::{types::OpcodeMap, Group, Header, Opcode, Region, SfzToken},
+    sfz::{Group, Header, Opcode, Region, SfzToken, types::OpcodeMap},
 };
 
 /// Represents the SFZ instrument parsed
@@ -229,10 +229,7 @@ impl Instrument {
 
     /// Add an opcode to a region
     pub fn add_opcode_to_region(&mut self, opcode: &Opcode, region: usize) -> Result<()> {
-        debug!(
-            "    status.add_opcode_to_region() opcode: {:?} region: {}",
-            opcode, region
-        );
+        debug!("    status.add_opcode_to_region() opcode: {:?} region: {}", opcode, region);
 
         if region >= self.regions() {
             return Err(Error::OutOfBounds(format![
@@ -304,10 +301,7 @@ impl Instrument {
     /// Set the group of a region (group can be None)
     // FIXME: rethink receiving Option for group
     pub fn set_region_group(&mut self, region: usize, group: Option<usize>) -> Result<()> {
-        debug!(
-            "    status.set_region_group() region: {} group: {:?}",
-            region, group
-        );
+        debug!("    status.set_region_group() region: {} group: {:?}", region, group);
         if region >= self.regions() {
             return Err(Error::OutOfBounds(format![
                 "Tried set the group of Region `{0}`, but the last region is `{1}`",
@@ -317,10 +311,12 @@ impl Instrument {
         }
         if let Some(g) = group {
             if g >= self.groups() {
-                return Err(Error::OutOfBounds(
-                    format!["Tried to set Region `{0}` to have the Group `{1}`, but the last group is `{2}`",
-                    region, g, self.groups()-1]
-                ));
+                return Err(Error::OutOfBounds(format![
+                    "Tried to set Region `{0}` to have the Group `{1}`, but the last group is `{2}`",
+                    region,
+                    g,
+                    self.groups() - 1
+                ]));
             }
         }
         // FIXME
@@ -443,10 +439,7 @@ impl InstrumentParsingStatus {
             Some(c) => self.group_counter = Some(c + 1),
             None => self.group_counter = Some(0),
         }
-        debug!(
-            "  status.group_increment() (→g{})",
-            self.group_counter.unwrap()
-        );
+        debug!("  status.group_increment() (→g{})", self.group_counter.unwrap());
     }
 
     /// Are there any groups already defined?

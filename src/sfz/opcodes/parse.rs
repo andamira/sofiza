@@ -3,7 +3,7 @@ use regex::Regex;
 
 use log::trace;
 
-use crate::sfz::types::{fil_type, loop_mode, trigger, MAX_SAMPLE_RATE};
+use crate::sfz::types::{MAX_SAMPLE_RATE, fil_type, loop_mode, trigger};
 use crate::sfz::{Header, Opcode};
 use crate::utils;
 
@@ -59,12 +59,7 @@ impl Opcode {
                     new_name += &format!("{}{}", &first[previous_span_end..], par_char[par_num]);
                 }
 
-                trace!(
-                    "{} ({})  remainder: {}",
-                    &new_name,
-                    previous_span_end,
-                    remainder
-                );
+                trace!("{} ({})  remainder: {}", &new_name, previous_span_end, remainder);
 
                 // TODO: check for numeric boundaries
                 //
@@ -299,10 +294,7 @@ mod tests_opcodes {
     #[test]
     fn test_opcode_ampeg_attack() {
         let mut lex = SfzToken::lexer("ampeg_attack=0.001");
-        assert_eq!(
-            lex.next(),
-            Some(SfzToken::Opcode(Opcode::ampeg_attack(0.001)))
-        );
+        assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::ampeg_attack(0.001))));
     }
 
     #[test]
@@ -328,18 +320,14 @@ mod tests_opcodes {
         let mut lex = SfzToken::lexer("sample=MOHorn mute_A#1_v1_1.wav");
         assert_eq!(
             lex.next(),
-            Some(SfzToken::Opcode(Opcode::sample(PathBuf::from(
-                "MOHorn mute_A#1_v1_1.wav"
-            ))))
+            Some(SfzToken::Opcode(Opcode::sample(PathBuf::from("MOHorn mute_A#1_v1_1.wav"))))
         );
 
         // The equal sign is also supported in the filename
         let mut lex = SfzToken::lexer("sample=equal_sign_=_doesn't_fail.wav");
         assert_eq!(
             lex.next(),
-            Some(SfzToken::Opcode(Opcode::sample(PathBuf::from(
-                "equal_sign_=_doesn't_fail.wav"
-            ))))
+            Some(SfzToken::Opcode(Opcode::sample(PathBuf::from("equal_sign_=_doesn't_fail.wav"))))
         );
     }
 }
@@ -372,10 +360,7 @@ volume=2.0",
         // recognize multiple opcodes in the same line
         assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::lokey(46))));
         assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::hikey(48))));
-        assert_eq!(
-            lex.next(),
-            Some(SfzToken::Opcode(Opcode::pitch_keycenter(46)))
-        );
+        assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::pitch_keycenter(46))));
         assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::lovel(0))));
         assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::hivel(62))));
         assert_eq!(lex.next(), Some(SfzToken::Opcode(Opcode::volume(2.0))));
@@ -480,10 +465,7 @@ mod tests_parameters {
             opcodes_params_count,
             opcodes_params_1_count + opcodes_params_2_count + opcodes_params_3_count
         );
-        assert_eq!(
-            opcodes_total_count,
-            opcodes_params_count + opcodes_no_params_count
-        );
+        assert_eq!(opcodes_total_count, opcodes_params_count + opcodes_no_params_count);
 
         // TEST opcode parsing
 
