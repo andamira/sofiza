@@ -5,8 +5,12 @@
 - Raise the minimum supported Rust version to 1.60.
 - Update dependencies and remove `never` and the `anyhow` dev-dependency.
 - Refresh the example, README and license files.
+- update the CI and tests.
 
 ## [0.3.1] - 2022-09-30
+
+- fix: f32 does not implement `Eq` trait #6
+- replace custom `println` logging with `log::{debug, trace}`.
 
 ## [0.3.0] - 2022-09-30
 
